@@ -10,6 +10,14 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('campusquest-theme');
+        if (savedTheme === 'day' || savedTheme === 'night') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

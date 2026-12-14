@@ -49,9 +49,13 @@ function getInitialTheme(fallback?: ThemeMode): ThemeMode {
     return fallback;
   }
   if (typeof window !== 'undefined') {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === 'day' || stored === 'night') {
-      return stored;
+    try {
+      const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (stored === 'day' || stored === 'night') {
+        return stored;
+      }
+    } catch {
+      // Ignore storage access errors in restricted environments.
     }
   }
   return 'day';
@@ -77,10 +81,14 @@ export default function App({ initialPath, initialRole = 'student', initialTheme
     if (typeof document !== 'undefined') {
       document.documentElement.dataset.theme = theme;
     }
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    if (typeof window !== 'undefined' && initialTheme === undefined) {
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch {
+        // Ignore storage quota or privacy-mode errors.
+      }
     }
-  }, [theme]);
+  }, [initialTheme, theme]);
 
   useEffect(() => {
     if (typeof window === 'undefined') {

@@ -20,7 +20,7 @@ export default function ExplorePage() {
         </div>
       </RetroCard>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
         {[
           {
             title: 'Campus Landmarks',
@@ -44,6 +44,7 @@ export default function ExplorePage() {
           <RetroCard
             key={card.title}
             as="article"
+            headingAs="h3"
             badge={card.badge}
             badgeTone={card.tone}
             title={card.title}

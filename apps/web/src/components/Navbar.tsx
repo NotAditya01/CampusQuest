@@ -27,6 +27,40 @@ interface NavbarProps {
   onToggleTheme?: () => void;
 }
 
+function ThemeIcon({ theme }: { theme: ThemeMode }) {
+  if (theme === 'day') {
+    return (
+      <svg
+        viewBox="0 0 16 16"
+        fill="currentColor"
+        className="h-3.5 w-3.5 shrink-0"
+        aria-hidden="true"
+      >
+        <rect x="5" y="5" width="6" height="6" />
+        <rect x="7" y="1" width="2" height="2" />
+        <rect x="7" y="13" width="2" height="2" />
+        <rect x="1" y="7" width="2" height="2" />
+        <rect x="13" y="7" width="2" height="2" />
+        <rect x="3" y="3" width="2" height="2" />
+        <rect x="11" y="3" width="2" height="2" />
+        <rect x="3" y="11" width="2" height="2" />
+        <rect x="11" y="11" width="2" height="2" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      className="h-3.5 w-3.5 shrink-0"
+      aria-hidden="true"
+    >
+      <path d="M7 2h4v2H9v2H7v4h2v2h2v2H7v-2H5v-2H3V6h2V4h2V2z" />
+      <rect x="11" y="5" width="2" height="2" />
+    </svg>
+  );
+}
+
 function TabIcon({ id }: { id: TabId }) {
   const cls = 'h-4 w-4 shrink-0';
   switch (id) {
@@ -135,9 +169,7 @@ export default function Navbar({
             >
               CQ
             </span>
-            <span className="font-pixel truncate text-[10px] leading-tight sm:text-xs">
-              {appName}
-            </span>
+            <h1 className="font-pixel truncate text-[10px] leading-tight sm:text-xs">{appName}</h1>
           </a>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
@@ -172,23 +204,25 @@ export default function Navbar({
                 onClick={onToggleTheme}
                 aria-label={`Switch to ${theme === 'day' ? 'night' : 'day'} theme`}
                 aria-pressed={theme === 'night'}
-                className="font-pixel inline-flex items-center gap-1 border-2 border-[var(--cq-border)] bg-[var(--cq-surface-muted)] px-2 py-1.5 text-[9px] text-[var(--cq-text)] transition-colors hover:bg-[var(--cq-gold-bg)]"
+                className="font-pixel inline-flex h-8 min-w-8 items-center justify-center gap-1.5 border-2 border-[var(--cq-border)] bg-[var(--cq-surface-muted)] px-2 text-[9px] text-[var(--cq-text)] transition-colors hover:bg-[var(--cq-gold-bg)]"
                 style={{ boxShadow: '2px 2px 0 0 var(--cq-shadow)' }}
               >
-                <span aria-hidden="true">{theme === 'day' ? '☀' : '☾'}</span>
+                <ThemeIcon theme={theme} />
                 <span className="hidden sm:inline">{theme === 'day' ? 'Day' : 'Night'}</span>
               </button>
             )}
 
             <div
-              className="flex shrink-0 items-center border-2 border-[var(--cq-border)] bg-[var(--cq-surface-muted)] p-0.5 text-[11px]"
+              className="flex h-8 shrink-0 items-center border-2 border-[var(--cq-border)] bg-[var(--cq-surface-muted)] p-0.5 text-[11px]"
+              style={{ boxShadow: '2px 2px 0 0 var(--cq-shadow)' }}
               role="group"
               aria-label="Active role preview"
             >
               <button
                 type="button"
+                aria-pressed={role === 'student'}
                 onClick={() => onRoleChange('student')}
-                className={`px-2 py-1 font-semibold transition-colors ${
+                className={`h-full px-2 font-semibold transition-colors ${
                   role === 'student'
                     ? 'bg-[var(--cq-surface)] text-[var(--cq-text)]'
                     : 'text-[var(--cq-text-muted)] hover:text-[var(--cq-text)]'
@@ -198,8 +232,9 @@ export default function Navbar({
               </button>
               <button
                 type="button"
+                aria-pressed={role === 'moderator'}
                 onClick={() => onRoleChange('moderator')}
-                className={`px-2 py-1 font-semibold transition-colors ${
+                className={`h-full px-2 font-semibold transition-colors ${
                   role === 'moderator'
                     ? 'bg-[var(--cq-accent)] text-[var(--cq-accent-text)]'
                     : 'text-[var(--cq-text-muted)] hover:text-[var(--cq-text)]'

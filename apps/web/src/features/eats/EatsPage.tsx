@@ -29,6 +29,7 @@ export default function EatsPage() {
           <RetroCard
             key={spot.name}
             as="article"
+            headingAs="h3"
             badge={spot.status}
             badgeTone={spot.tone}
             title={spot.name}

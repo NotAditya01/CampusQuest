@@ -13,7 +13,13 @@ export default function AdminPage() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <RetroCard as="article" badge="3 PENDING" badgeTone="xp" title="Pending Spot Approvals">
+        <RetroCard
+          as="article"
+          headingAs="h3"
+          badge="3 PENDING"
+          badgeTone="xp"
+          title="Pending Spot Approvals"
+        >
           <p className="text-sm text-[var(--cq-text-muted)]">
             Moderation queue module mounts here.
           </p>
@@ -27,7 +33,13 @@ export default function AdminPage() {
           </div>
         </RetroCard>
 
-        <RetroCard as="article" badge="ACTIVE" badgeTone="open" title="Quest Management">
+        <RetroCard
+          as="article"
+          headingAs="h3"
+          badge="ACTIVE"
+          badgeTone="open"
+          title="Quest Management"
+        >
           <p className="text-sm text-[var(--cq-text-muted)]">
             Create and schedule campus challenges.
           </p>
