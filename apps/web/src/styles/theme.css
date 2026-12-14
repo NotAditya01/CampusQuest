@@ -1,0 +1,200 @@
+:root,
+[data-theme='day'] {
+  color-scheme: light;
+  --cq-bg: #f4edd8;
+  --cq-surface: #fffdf5;
+  --cq-surface-muted: #e9dfc2;
+  --cq-text: #181a24;
+  --cq-text-muted: #4b5063;
+  --cq-border: #181a24;
+  --cq-border-subtle: #c8bc99;
+  --cq-shadow: #181a24;
+
+  --cq-accent: #1d4ed8;
+  --cq-accent-soft: #dbeafe;
+  --cq-accent-text: #ffffff;
+
+  --cq-open-green: #167c46;
+  --cq-open-bg: #dcfce7;
+  --cq-closed-red: #b91c2c;
+  --cq-closed-bg: #fee2e2;
+  --cq-gold-xp: #b45309;
+  --cq-gold-bg: #fef3c7;
+
+  --cq-grid-dot: rgba(24, 26, 36, 0.08);
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+  --cq-bg: #111322;
+  --cq-surface: #1a1d33;
+  --cq-surface-muted: #242947;
+  --cq-text: #f4f1de;
+  --cq-text-muted: #b2b8d4;
+  --cq-border: #6f79ad;
+  --cq-border-subtle: #38406b;
+  --cq-shadow: #070812;
+
+  --cq-accent: #60a5fa;
+  --cq-accent-soft: #1e294f;
+  --cq-accent-text: #0b1020;
+
+  --cq-open-green: #4ade80;
+  --cq-open-bg: #123325;
+  --cq-closed-red: #fb7185;
+  --cq-closed-bg: #3b1722;
+  --cq-gold-xp: #fbbf24;
+  --cq-gold-bg: #362811;
+
+  --cq-grid-dot: rgba(166, 173, 200, 0.1);
+}
+
+@theme {
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-cq-bg: var(--cq-bg);
+  --color-cq-surface: var(--cq-surface);
+  --color-cq-surface-muted: var(--cq-surface-muted);
+  --color-cq-text: var(--cq-text);
+  --color-cq-text-muted: var(--cq-text-muted);
+  --color-cq-border: var(--cq-border);
+  --color-cq-accent: var(--cq-accent);
+  --color-cq-open-green: var(--cq-open-green);
+  --color-cq-closed-red: var(--cq-closed-red);
+  --color-cq-gold-xp: var(--cq-gold-xp);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--cq-bg);
+    color: var(--cq-text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  pre,
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+.cq-shell-bg {
+  background-color: var(--cq-bg);
+  background-image: radial-gradient(var(--cq-grid-dot) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  color: var(--cq-text);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
+}
+
+.cq-pixel-card.nes-container {
+  background-color: var(--cq-surface);
+  color: var(--cq-text);
+  border-color: var(--cq-border);
+  border-width: 3px;
+  border-style: solid;
+  box-shadow: 4px 4px 0 0 var(--cq-shadow);
+  padding: 1.25rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.cq-pixel-card.nes-container.is-rounded {
+  border-image-slice: 3;
+  border-image-width: 3;
+  border-image-outset: 0;
+}
+
+.cq-pixel-card--accent.nes-container {
+  background-color: var(--cq-accent-soft);
+}
+
+.cq-pixel-card--muted.nes-container {
+  background-color: var(--cq-surface-muted);
+}
+
+.cq-pixel-card--dashed.nes-container {
+  border-style: dashed;
+  background-color: var(--cq-surface-muted);
+  box-shadow: none;
+}
+
+.cq-pixel-btn.nes-btn {
+  font-family: var(--font-pixel);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.9rem;
+  max-width: 100%;
+  border-width: 3px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cq-pixel-btn--sm.nes-btn {
+  font-size: 0.625rem;
+  min-height: 2.125rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.cq-pixel-btn--lg.nes-btn {
+  font-size: 0.75rem;
+  min-height: 2.875rem;
+  padding: 0.65rem 1.2rem;
+}
+
+.cq-pixel-btn.nes-btn:focus-visible {
+  outline: 3px solid var(--cq-gold-xp);
+  outline-offset: 2px;
+}
+
+.cq-badge {
+  font-family: var(--font-pixel);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.6rem;
+  border: 2px solid currentColor;
+  white-space: nowrap;
+}
+
+.cq-badge--open {
+  color: var(--cq-open-green);
+  background-color: var(--cq-open-bg);
+}
+
+.cq-badge--closed {
+  color: var(--cq-closed-red);
+  background-color: var(--cq-closed-bg);
+}
+
+.cq-badge--xp {
+  color: var(--cq-gold-xp);
+  background-color: var(--cq-gold-bg);
+}
+
+.cq-badge--accent {
+  color: var(--cq-accent);
+  background-color: var(--cq-accent-soft);
+}
+
+.cq-badge--default {
+  color: var(--cq-text-muted);
+  background-color: var(--cq-surface-muted);
+}

@@ -1,28 +1,56 @@
+import RetroButton from '../../components/RetroButton';
+import RetroCard from '../../components/RetroCard';
+
 export default function ExplorePage() {
   return (
-    <section className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">
-          /explore
-        </span>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-          Explore Jhalwa &amp; IIITA
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Discover campus quests, hidden study corners, and verified local guides.
-        </p>
-      </div>
+    <section className="space-y-5">
+      <RetroCard
+        badge="/explore"
+        badgeTone="accent"
+        title="Explore Jhalwa & IIITA"
+        subtitle="Discover campus quests, hidden study corners, and verified local guides."
+      >
+        <div className="mt-2 flex flex-wrap items-center gap-2.5">
+          <RetroButton variant="primary" size="sm">
+            Start Quest
+          </RetroButton>
+          <RetroButton variant="warning" size="sm">
+            +50 XP Daily
+          </RetroButton>
+        </div>
+      </RetroCard>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[
-          { title: 'Campus Landmarks', desc: 'CC3, Library, SAC, and academic blocks.' },
-          { title: 'Active Quests', desc: 'Weekly scavenger challenges for freshers & seniors.' },
-          { title: 'Student Tips', desc: 'Shortcut routes, Wi-Fi zones, and hostel essentials.' },
+          {
+            title: 'Campus Landmarks',
+            desc: 'CC3, Library, SAC, and academic blocks.',
+            badge: 'OPEN',
+            tone: 'open' as const,
+          },
+          {
+            title: 'Active Quests',
+            desc: 'Weekly scavenger challenges for freshers & seniors.',
+            badge: '+120 XP',
+            tone: 'xp' as const,
+          },
+          {
+            title: 'Student Tips',
+            desc: 'Shortcut routes, Wi-Fi zones, and hostel essentials.',
+            badge: 'GUIDE',
+            tone: 'accent' as const,
+          },
         ].map((card) => (
-          <article key={card.title} className="rounded-xl border border-slate-200 bg-white p-4">
-            <h3 className="text-sm font-semibold text-slate-900">{card.title}</h3>
-            <p className="mt-1 text-xs text-slate-600">{card.desc}</p>
-          </article>
+          <RetroCard
+            key={card.title}
+            as="article"
+            badge={card.badge}
+            badgeTone={card.tone}
+            title={card.title}
+            variant="muted"
+          >
+            <p className="text-sm text-[var(--cq-text-muted)]">{card.desc}</p>
+          </RetroCard>
         ))}
       </div>
     </section>
