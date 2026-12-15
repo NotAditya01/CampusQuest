@@ -225,4 +225,210 @@
       padding-right: 1.5rem;
     }
   }
+
+  /* Eats directory: place cards, category filter and the detail sheet. */
+  .place-card:hover {
+    box-shadow: 4px 4px var(--ink);
+  }
+  .place-card:active {
+    translate: 2px 2px;
+  }
+  .place-card:has(.place-card-trigger:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 5px;
+  }
+  /* The title button stretches over the card so the whole card is one target. */
+  .place-card-trigger {
+    cursor: pointer;
+    text-align: left;
+  }
+  .place-card-trigger:focus-visible {
+    outline: none;
+  }
+  .place-card-trigger::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .place-card:hover img {
+      transform: translateY(-3px);
+    }
+  }
+
+  .category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    max-width: 100%;
+    border: 2px solid var(--pixel);
+    background: var(--pixel);
+  }
+  .category-filter button {
+    min-height: 36px;
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+    background: var(--card);
+    color: var(--ink);
+    font: 0.625rem/1.6 var(--font-pixel);
+  }
+  .category-filter button:hover {
+    background: color-mix(in srgb, var(--card) 88%, var(--ink));
+  }
+  .category-filter button[aria-pressed='true'] {
+    background: var(--sunlight);
+    color: var(--on-sunlight);
+  }
+
+  /* Food markings from the menu, drawn as pixels. */
+  .veg-dot {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--open-green);
+  }
+  .veg-dot::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    background: var(--open-green);
+  }
+  .veg-dot.is-non-veg {
+    border-color: var(--closed-red);
+  }
+  .veg-dot.is-non-veg::before {
+    inset: 2px;
+    background: var(--closed-red);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  /* Place detail sheet. A modal <dialog> renders in the top layer and makes
+     the page behind it inert, so focus trapping needs no extra plumbing. */
+  .place-sheet {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: transparent;
+    color: var(--ink);
+  }
+  .place-sheet::backdrop {
+    background: rgb(10 12 24 / 0.6);
+    animation: backdrop-in 240ms ease-out;
+  }
+  .place-sheet-stage {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+  }
+  .place-sheet-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(30rem, 100%);
+    background: var(--card);
+    border-left: 4px solid var(--pixel);
+    box-shadow: -6px 0 var(--shadow);
+    outline: none;
+  }
+  .place-sheet[open] .place-sheet-panel {
+    animation: sheet-in-right 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .place-sheet.is-closing::backdrop {
+    animation: backdrop-out 200ms ease-in both;
+  }
+  .place-sheet.is-closing .place-sheet-panel {
+    animation: sheet-out-right 200ms ease-in both;
+  }
+  .place-sheet-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem 0.75rem 1.5rem;
+    border-bottom: 2px dashed var(--shadow);
+  }
+  .place-sheet-body {
+    flex: 1;
+    min-height: 0;
+    padding: 1.25rem 1.5rem 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .place-sheet-foot {
+    padding: 0.5rem 1.25rem 0.75rem;
+    border-top: 3px solid var(--pixel);
+    background: var(--surface);
+  }
+
+  @keyframes sheet-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes sheet-out-right {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes sheet-in-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes sheet-out-up {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes backdrop-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .place-sheet::backdrop,
+    .place-sheet[open] .place-sheet-panel,
+    .place-sheet.is-closing::backdrop,
+    .place-sheet.is-closing .place-sheet-panel {
+      animation: none;
+    }
+  }
+
+  /* Phones and tablets get a bottom sheet instead of the right-hand slide-over. */
+  @media (width < 64rem) {
+    .place-sheet-stage {
+      align-items: flex-end;
+    }
+    .place-sheet-panel {
+      width: 100%;
+      max-height: 92vh;
+      max-height: 92dvh;
+      border-left: 0;
+      border-top: 4px solid var(--pixel);
+      box-shadow: 0 -6px var(--shadow);
+    }
+    .place-sheet[open] .place-sheet-panel {
+      animation-name: sheet-in-up;
+    }
+    .place-sheet.is-closing .place-sheet-panel {
+      animation-name: sheet-out-up;
+    }
+    .place-sheet-foot {
+      padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    }
+  }
 }
